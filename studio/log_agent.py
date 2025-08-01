@@ -97,7 +97,10 @@ def search_web(query: str):
 
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-4o", temperature=0.0)
+llm = ChatOpenAI(
+    base_url="https://api.deepseek.com",
+    model="deepseek-chat",
+)
 
 
 class AgentState(MessagesState):

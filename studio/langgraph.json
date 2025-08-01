@@ -3,10 +3,7 @@
   "graphs": {
     "simple_graph": "./simple.py:graph",
     "agent": "./agent.py:graph",
-    "human_in_loop": "./agent_human_in_loop.py:graph",
     "log_agent": "./log_agent.py:graph",
-    "honey_comb_mcp_agent": "./agent_honeycomb_mcp.py:make_graph",
-    "tech_qa": "./agent_tech_QA.py:graph",
     "tech_split": "./agent_tech_task_split.py:graph",
     "agent_tech_QA_scratch": "./agent_tech_QA_scratch.py:graph",
     "agent_tech_QA_MCP": "./agent_tech_QA_MCP.py:graph"

@@ -39,7 +39,7 @@ tools = [add, multiply, divide]
 
 # Define LLM with bound tools
 llm = ChatOpenAI(
-    base_url="https://api.deepseek.com"
+    base_url="https://api.deepseek.com",
     model="deepseek-chat",
 )
 llm_with_tools = llm.bind_tools(tools)

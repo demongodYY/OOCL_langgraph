@@ -24,7 +24,10 @@ def find_document(type: str) -> str:
 tools = [find_document]
 
 # Define LLM with bound tools
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(
+    base_url="https://api.deepseek.com",
+    model="deepseek-chat",
+)
 llm_with_tools = llm.bind_tools(tools)
 
 

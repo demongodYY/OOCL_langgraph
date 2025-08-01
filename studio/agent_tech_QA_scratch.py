@@ -1,12 +1,13 @@
-from langchain_core.messages import SystemMessage,BaseMessage,ToolMessage
+from langchain_core.messages import SystemMessage, BaseMessage, ToolMessage
 from typing import Annotated, Sequence, TypedDict
 from langgraph.graph.message import add_messages
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
+
 import json
 
 from langgraph.graph import START, StateGraph, MessagesState, END
-from langgraph.prebuilt import tools_condition, ToolNode
 from langchain_core.tools import tool
+
 
 @tool
 def find_document(layer: str) -> str:
@@ -22,15 +23,19 @@ def find_document(layer: str) -> str:
         with open("./tech_doc/backend.md", "r", encoding="utf-8") as file:
             return file.read()  # read file from backend.md
     else:
-        raise ValueError("Unsupported layer. Only 'frontend' and 'backend' are allowed.")
+        raise ValueError(
+            "Unsupported layer. Only 'frontend' and 'backend' are allowed."
+        )
 
 
 tools = [find_document]
 
 # Define LLM with bound tools
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash",thinking_budget=0)
+llm = ChatOpenAI(
+    base_url="https://api.deepseek.com",
+    model="deepseek-chat",
+)
 llm_with_tools = llm.bind_tools(tools)
-
 
 
 # Node
@@ -41,10 +46,15 @@ You will act as a senior [Frontend/Backend] Web Programmer. Should answer the us
 """
     )
     return {"messages": [llm_with_tools.invoke([sys_msg] + state["messages"])]}
+
+
 class AgentState(TypedDict):
     messages: Annotated[Sequence[BaseMessage], add_messages]
 
+
 tools_by_name = {tool.name: tool for tool in tools}
+
+
 def tool_node(state: AgentState):
     outputs = []
     for tool_call in state["messages"][-1].tool_calls:
@@ -58,6 +68,7 @@ def tool_node(state: AgentState):
         )
     return {"messages": outputs}
 
+
 def should_continue(state: AgentState):
     messages = state["messages"]
     last_message = messages[-1]
@@ -67,6 +78,8 @@ def should_continue(state: AgentState):
     # Otherwise if there is, we continue
     else:
         return "continue"
+
+
 # Graph
 builder = StateGraph(MessagesState)
 

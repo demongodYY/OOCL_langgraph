@@ -1,11 +1,10 @@
 import asyncio
-import os
-import subprocess
 from langchain_core.messages import SystemMessage
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langgraph.graph import START, StateGraph, MessagesState
 from langgraph.prebuilt import tools_condition, ToolNode
 from langchain_mcp_adapters.client import MultiServerMCPClient
+
 
 # 创建MCP客户端
 def create_mcp_client():
@@ -27,8 +26,8 @@ def create_mcp_client():
                     "command": "uvx",
                     "args": ["awslabs.aws-documentation-mcp-server@latest"],
                     "transport": "streamable_http",
-                    "transport": "stdio"
-                }
+                    "transport": "stdio",
+                },
             }
         )
         print("✅ MCP客户端创建成功")
@@ -38,6 +37,7 @@ def create_mcp_client():
         print("💡 这可能是由于事件循环冲突导致的，但不会影响基本功能")
         return None
 
+
 client = create_mcp_client()
 
 
@@ -45,22 +45,27 @@ client = create_mcp_client()
 tools = []
 llm_with_tools = None
 
+
 async def initialize_tools():
     """初始化工具和LLM"""
     global tools, llm_with_tools
-    
+
     # 获取MCP工具
     mcp_tools = await client.get_tools()
-    
+
     # 合并工具列表
     tools = mcp_tools
     print(f"📦 总工具数量: {len(tools)}")
-    
+
     # 定义LLM并绑定工具
-    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", thinking_budget=0)
+    llm = ChatOpenAI(
+        base_url="https://api.deepseek.com",
+        model="deepseek-chat",
+    )
     llm_with_tools = llm.bind_tools(tools)
-    
+
     return tools, llm_with_tools
+
 
 # 同步初始化函数（用于langgraph dev）
 def initialize_tools_sync():
@@ -73,18 +78,20 @@ def initialize_tools_sync():
         #     print(f"❌ 初始化工具失败: {e}")
     return tools, llm_with_tools
 
+
 # Node
 def assistant(state: MessagesState):
     # 确保工具已初始化
     if llm_with_tools is None:
         initialize_tools_sync()
-    
+
     sys_msg = SystemMessage(
         content="""
 You will act as a senior [Frontend/Backend] Web Programmer. Should answer the user's question based on the tech document provided.
 """
     )
     return {"messages": [llm_with_tools.invoke([sys_msg] + state["messages"])]}
+
 
 # 初始化工具
 initialize_tools_sync()
