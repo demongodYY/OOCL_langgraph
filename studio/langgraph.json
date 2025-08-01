@@ -7,7 +7,9 @@
     "log_agent": "./log_agent.py:graph",
     "honey_comb_mcp_agent": "./agent_honeycomb_mcp.py:make_graph",
     "tech_qa": "./agent_tech_QA.py:graph",
-    "tech_split": "./agent_tech_task_split.py:graph"
+    "tech_split": "./agent_tech_task_split.py:graph",
+    "agent_tech_QA_scratch": "./agent_tech_QA_scratch.py:graph",
+    "agent_tech_QA_MCP": "./agent_tech_QA_MCP.py:graph"
   },
   "env": "./.env",
   "python_version": "3.11",
