@@ -1,0 +1,10 @@
+{
+  "dockerfile_lines": [],
+  "graphs": {
+    "tech_split": "./agent_tech_task_split.py:graph",
+    "code_assistant": "./agent_code_assistant.py:graph"
+  },
+  "env": "./.env",
+  "python_version": "3.12",
+  "dependencies": ["."]
+}
