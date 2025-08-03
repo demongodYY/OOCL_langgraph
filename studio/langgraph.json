@@ -4,11 +4,10 @@
     "simple_graph": "./simple.py:graph",
     "agent": "./agent.py:graph",
     "log_agent": "./log_agent.py:graph",
-    "tech_split": "./agent_tech_task_split.py:graph",
     "agent_tech_QA_scratch": "./agent_tech_QA_scratch.py:graph",
     "agent_tech_QA_MCP": "./agent_tech_QA_MCP.py:graph"
   },
   "env": "./.env",
-  "python_version": "3.11",
+  "python_version": "3.12",
   "dependencies": ["."]
 }
