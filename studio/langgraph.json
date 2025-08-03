@@ -2,10 +2,11 @@
   "dockerfile_lines": [],
   "graphs": {
     "simple_graph": "./simple.py:graph",
+    "diff_assistant": "./diff_assistant.py:graph",
     "agent": "./agent.py:graph",
-    "log_agent": "./log_agent.py:graph",
     "agent_tech_QA_scratch": "./agent_tech_QA_scratch.py:graph",
-    "agent_tech_QA_MCP": "./agent_tech_QA_MCP.py:graph"
+    "agent_tech_QA_MCP": "./agent_tech_QA_MCP.py:graph",
+    "log_agent": "./log_agent.py:graph"
   },
   "env": "./.env",
   "python_version": "3.12",
